@@ -11,7 +11,9 @@ const UA = { "User-Agent": "stock-scan research jivtuban14@gmail.com" };
 const FIN = execSync("security find-generic-password -s stock-scan-finnhub -a api -w").toString().trim();
 
 const clusters = JSON.parse(process.argv[2]);
-const TODAY = new Date(process.env.ASOF || "2026-09-22");
+// ASOF pins a replay date; the default is the real today. A hard-coded default froze every
+// catalyst bucket at 2026-09-22 for five weeks (found 2026-10-26).
+const TODAY = new Date(process.env.ASOF || new Date().toISOString().slice(0, 10));
 const iso = d => d.toISOString().slice(0, 10);
 const plus = n => iso(new Date(TODAY.getTime() + n * 86400e3));
 

@@ -32,7 +32,7 @@ for(const [fund,cik] of ROSTER){
   const R=sub.filings.recent, accs=[];
   for(let i=0;i<R.form.length&&accs.length<2;i++) if(R.form[i]==="13F-HR") accs.push({acc:R.accessionNumber[i].replace(/-/g,""),date:R.filingDate[i]});
   if(!accs.length){console.log(JSON.stringify({fund,err:"no 13F-HR"}));continue;}
-  const staleDays=Math.round((new Date("2026-09-22")-new Date(accs[0].date))/86400e3);
+  const staleDays=Math.round((new Date(process.env.ASOF||Date.now())-new Date(accs[0].date))/86400e3);
   const cur=await infoTable(cik,accs[0].acc), prev=accs[1]?await infoTable(cik,accs[1].acc):[];
   const ps={}; for(const h of prev) ps[h.name+"|"+h.type]=h.sh;
   const m=await tmap();

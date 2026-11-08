@@ -21,7 +21,8 @@ for(const t of process.argv.slice(2)){
  const s=await (await fetch(`https://data.sec.gov/submissions/CIK${c}.json`,{headers:UA})).json();
  const R=s.filings.recent, rows=[];
  for(let i=0;i<R.form.length;i++) rows.push({f:R.form[i],d:R.filingDate[i],doc:R.primaryDocument[i],acc:R.accessionNumber[i]});
- const cutoff="2026-06-22";
+ // 90-day dilution lookback from ASOF (replay) or today; was pinned to 2026-06-22 until 2026-10-26.
+ const cutoff=new Date(new Date(process.env.ASOF||Date.now()).getTime()-90*86400e3).toISOString().slice(0,10);
  const dil=rows.filter(r=>DILUTIVE.test(r.f)&&r.d>=cutoff);
  const latestQ=rows.find(r=>["10-Q","10-K","20-F","40-F"].includes(r.f));
  // A 20-F/40-F foreign filer has no 8-K: it announces via 6-K. Scanning only 8-K reported
