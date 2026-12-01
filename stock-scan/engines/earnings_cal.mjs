@@ -16,7 +16,9 @@ import { execSync } from "child_process";
 const UA = { "User-Agent": "stock-scan research jivtuban14@gmail.com" };
 const NUA = { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/127 Safari/537.36", "Accept": "application/json" };
 const CAP = 1500;
-const TODAY = new Date(process.env.ASOF || "2026-09-22");
+// Default to the real today: a frozen default silently slid the window into September and returned
+// 37 rows with zero actuals (2026-11-19), the signal-that-cannot-fire trap. ASOF still overrides.
+const TODAY = new Date(process.env.ASOF || new Date().toISOString().slice(0, 10));
 const iso = d => d.toISOString().slice(0, 10);
 const day = n => new Date(TODAY.getTime() + n * 86400e3);
 
